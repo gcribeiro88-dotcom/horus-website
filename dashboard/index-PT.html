@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HORUS Trojan Controle Dashboard</title>
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --panel: #11111b;
+            --primary: #00ff88;
+            --accent: #ff0055;
+            --text: #e0e0e0;
+            --muted: #666;
+            --border: #222;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+        }
+        .matrix-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            opacity: 0.08;
+            background:
+                linear-gradient(rgba(0, 255, 136, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: matrixFlow 30s linear infinite;
+        }
+        @keyframes matrixFlow {
+            0% { background-position: 0 0; }
+            100% { background-position: 20px 20px; }
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .logo-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #000;
+            font-weight: bold;
+        }
+        .logo-text h1 {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--primary);
+        }
+        .logo-text span {
+            font-size: 12px;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+        .status-bar {
+            display: flex;
+            gap: 30px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .status-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; box-shadow: 0 0 10px var(--primary); }
+            100% { opacity: 0.3; box-shadow: 0 0 2px var(--primary); }
+        }
+        @keyframes matrixFlow {
+            0% { background-position: 0 0; }
+            100% { background-position: 20px 20px; }
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        .panel:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.1);
+        }
+        .panel:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.1);
+        }
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .panel-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .panel-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--text);
+        }
+        .panel-label {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+        .type-location { background: var(--primary); }
+        .type-whatsapp { background: var(--accent); }
+        .type-camera { background: #ffa000; }
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        .btn {
+            padding: 12px;
+            border: none;
+            background: var(--primary);
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+        .btn:hover {
+            background: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 255, 136, 0.3);
+        }
+        .btn:active {
+            transform: translateY(0);
+        }
+        .btn-accent {
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-accent:hover {
+            background: #ff1a85;
+        }
+        .chat-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .chat-input {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-family: inherit;
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .chat-message {
+            padding: 8px;
+            background: var(--bg);
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .chat-message.chat-received {
+            background: rgba(255, 0, 85, 0.1);
+            border-left: 3px solid var(--accent);
+        }
+        .chat-sent {
+            background: rgba(0, 255, 136, 0.1);
+            border-left: 3px solid var(--primary);
+            text-align: right;
+        }
+        .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            .grid-cols-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">H</div>
+                <div class="logo-text">
+                    <h1>HORUS</h1>
+                    <span>Remote Trojan Control System</span>
+                </div>
+            </div>
+            <div class="status-bar">
+                <div class="status-item">
+                    <div class="status-dot"></div>
+                    <span id="connection-status">Connecting...</span>
+                </div>
+                <div class="status-item">
+                    <span id="device-status">Device: HORUS-001</span>
+                </div>
+                <div class="status-item">
+                    <span id="last-telemetry">Last activity: --:--</span>
+                </div>
+            </div>
+        </header>
+        <div class="grid">
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">Target Location</div>
+                </div>
+                <div id="location-display">
+                    <div class="panel-value">--</div>
+                    <div class="panel-label">GPS coordinates from target device</div>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">Battery</div>
+                </div>
+                <div id="battery-display">
+                    <div class="panel-value">--%</div>
+                    <div class="panel-label">Target device battery level</div>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">WhatsApp Status</div>
+                </div>
+                <div id="whatsapp-status">
+                    <div class="panel-value" style="color: var(--accent);">Disconnected</div>
+                    <div class="panel-label">WhatsApp integration status</div>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">Real-time Telemetry</div>
+                </div>
+                <div id="telemetry-list"></div>
+            </div>
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">Control Panel</div>
+                </div>
+                <div class="controls">
+                    <button class="btn" onclick="sendCommand('tapa')">Tápa</button>
+                    <button class="btn" onclick="sendCommand('swipe_up')">Swipe Up</button>
+                    <button class="btn" onclick="sendCommand('long_press')">Long Press</button>
+                    <button class="btn btn-accent" onclick="toggleCamera()">Camera</button>
+                    <button class="btn btn-accent" onclick="sendCommand('screenshot')">Screenshot</button>
+                    <button class="btn btn-accent" onclick="sendCommand('open_whatsapp')">Open WA</button>
+                    <button class="btn btn-accent" onclick="sendCommand('location')">Focus Loc</button>
+                    <button class="btn btn-accent" onclick="sendCommand('sleep')">Sleep</button>
+                </div>
+            </div>
+            <div class="panel grid-cols-2">
+                <div class="panel-header">
+                    <div class="panel-title">WhatsApp Chat</div>
+                </div>
+                <div class="chat-panel">
+                    <input type="text" class="chat-input" id="whatsapp-input" placeholder="Type a message..." autocomplete="off">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="chat-message chat-received">HORUS connected. Full control enabled.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const ws = new WebSocket('ws://192.168.1.100:8000/ws/HORUS-001');
+        const telemetryList = document.getElementById('telemetry-list');
+        let telemetryCount = 0;
+
+        ws.onopen = function() {
+            document.getElementById('connection-status').textContent = 'Connected';
+            document.getElementById('device-status').textContent = 'Device: HORUS-001';
+            document.getElementById('whatsapp-status').innerHTML = '<div class="panel-value" style="color: var(--primary);">Connected</div>';
+            addLog('WebSocket connection established', 'system');
+        };
+
+        ws.onmessage = function(e) {
+            try {
+                const data = JSON.parse(e.data);
+                if (data.type === 'ack') {
+                    addLog('Command executed: ' + data.action, 'command');
+                } else if (data.event_type) {
+                    addToTelemetry(data);
+                    updateLastActivity();
+                } else if (data.status === 'executed') {
+                    addLog('Action: ' + data.action + ' ✓', 'command');
+                }
+            } catch (err) {}
+        };
+
+        ws.onclose = function() {
+            document.getElementById('connection-status').textContent = 'Disconnected';
+            document.getElementById('whatsapp-status').innerHTML = '<div class="panel-value">Disconnected</div>';
+            addLog('WebSocket connection closed', 'system');
+        };
+
+        function addToTelemetry(data) {
+            telemetryCount++;
+            const item = document.createElement('div');
+            item.className = 'telemetry-item';
+            item.innerHTML = '<div><strong>' + data.event_type + '</strong></div>' +
+                '<div style="font-size: 10px; color: var(--muted);">' +
+                (data.payload?.timestamp || Date.now()) + '</div>';
+            telemetryList.insertBefore(item, telemetryList.firstChild);
+            if (telemetryList.children.length > 50) {
+                telemetryList.lastChild.remove();
+            }
+        }
+
+        function updateLastActivity() {
+            document.getElementById('last-telemetry').textContent = 'Last activity: ' + new Date().toLocaleTimeString();
+        }
+
+        function sendCommand(action) {
+            ws.send(JSON.stringify({ type: 'command', device_id: 'HORUS-001', action: action, params: {} }));
+            addLog('Command sent: ' + action, 'command');
+        }
+
+        function sendWhatsApp() {
+            const input = document.getElementById('whatsapp-input');
+            const message = input.value.trim();
+            if (!message) return;
+            ws.send(JSON.stringify({ type: 'whatsapp', device_id: 'HORUS-001', contact: 'all', message: message, media_type: 'text' }));
+            input.value = '';
+            addLog('WhatsApp message queued: ' + message, 'whatsapp');
+            const sent = document.createElement('div');
+            sent.className = 'chat-message chat-sent';
+            sent.textContent = message;
+            document.getElementById('chat-messages').appendChild(sent);
+        }
+
+        function toggleCamera() {
+            ws.send(JSON.stringify({ type: 'command', device_id: 'HORUS-001', action: 'camera_toggle', params: { mode: 'auto' } }));
+            addLog('Camera toggled', 'camera');
+        }
+
+        function addLog(message, type) {
+            const timestamp = new Date().toLocaleTimeString();
+            console.log('[', timestamp, ']', type.toUpperCase(), ':', message);
+        }
+    </script>
+</body>
+</html>

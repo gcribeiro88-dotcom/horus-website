@@ -1,0 +1,10 @@
+{
+  "name": "horus-website",
+  "description": "HORUS Advanced Monitoring System \u2014 Remote Trojan Control System",
+  "default_branch": "main",
+  "last_commit": "5ff25c24c94158540f765d4f31d04b5705788f1c",
+  "commit_message": "HORUS project v1",
+  "author": "Kali Hacker <kali@kali.local>",
+  "files_count": 45,
+  "directory": "C:\\Users\\HOME\\.hermes\\horus-website"
+}

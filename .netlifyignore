@@ -1,0 +1,23 @@
+# Internal Hermes cache
+.hermes-meta.json
+
+# Android build artifacts (not needed for web deploy)
+android/build/
+android/app/build/
+*.apk
+*.aab
+
+# Python cache
+backend/__pycache__
+*.pyc
+*.pyo
+
+# Dev scripts and docs (can be kept, but safe to ignore)
+netlify/*.md
+netlify/deploy*.sh
+
+# Temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
