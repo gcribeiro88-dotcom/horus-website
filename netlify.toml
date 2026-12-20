@@ -1,3 +1,4 @@
 [build]
   publish = "netlify/public"
   command = ""
+# HORUS Monitoring System - CI/CD deployment config
